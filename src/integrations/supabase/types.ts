@@ -16,50 +16,178 @@ export type Database = {
     Tables: {
       app_settings: {
         Row: {
+          blocked_usernames: string[]
           chat_cooldown_seconds: number
-          streamer_preferences: Json
-          room_slug: string
+          id: number
+          obs_muted: boolean
           obs_token: string
           obs_volume: number
-          obs_muted: boolean
-          blocked_usernames: string[]
-          id: number
+          room_slug: string
+          streamer_preferences: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
+          blocked_usernames?: string[]
           chat_cooldown_seconds?: number
-          streamer_preferences?: Json
-          room_slug?: string
+          id?: number
+          obs_muted?: boolean
           obs_token?: string
           obs_volume?: number
-          obs_muted?: boolean
-          blocked_usernames?: string[]
-          id?: number
+          room_slug?: string
+          streamer_preferences?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
+          blocked_usernames?: string[]
           chat_cooldown_seconds?: number
-          streamer_preferences?: Json
-          room_slug?: string
+          id?: number
+          obs_muted?: boolean
           obs_token?: string
           obs_volume?: number
-          obs_muted?: boolean
-          blocked_usernames?: string[]
-          id?: number
+          room_slug?: string
+          streamer_preferences?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
       }
-      streamer_rooms: {
-        Row: { slug: string; created_by: string | null; created_at: string }
-        Insert: { slug: string; created_by?: string | null; created_at?: string }
-        Update: { slug?: string; created_by?: string | null; created_at?: string }
+      fx_effects: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          display_seconds: number
+          external_url: string | null
+          id: string
+          media_path: string | null
+          media_type: string
+          position: string
+          size: string
+          title: string
+          volume: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          display_seconds?: number
+          external_url?: string | null
+          id?: string
+          media_path?: string | null
+          media_type: string
+          position?: string
+          size?: string
+          title: string
+          volume?: number
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          display_seconds?: number
+          external_url?: string | null
+          id?: string
+          media_path?: string | null
+          media_type?: string
+          position?: string
+          size?: string
+          title?: string
+          volume?: number
+        }
         Relationships: []
       }
-      queue_votes: {
-        Row: { item_id: string; voter_id: string; created_at: string }
-        Insert: { item_id: string; voter_id: string; created_at?: string }
-        Update: { item_id?: string; voter_id?: string; created_at?: string }
+      fx_events: {
+        Row: {
+          command: string
+          created_at: string
+          effect_id: string | null
+          id: number
+          payload: Json | null
+          triggered_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          command: string
+          created_at?: string
+          effect_id?: string | null
+          id?: never
+          payload?: Json | null
+          triggered_by?: string | null
+        }
+        Update: {
+          command?: string
+          created_at?: string
+          effect_id?: string | null
+          id?: never
+          payload?: Json | null
+          triggered_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fx_events_effect_id_fkey"
+            columns: ["effect_id"]
+            isOneToOne: false
+            referencedRelation: "fx_effects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fx_members: {
+        Row: {
+          created_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      fx_owner: {
+        Row: {
+          created_at: string
+          id: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
+      fx_settings: {
+        Row: {
+          cooldown_ms: number
+          id: number
+          master_volume: number
+          overlay_token: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cooldown_ms?: number
+          id?: number
+          master_volume?: number
+          overlay_token?: string
+          updated_at?: string
+        }
+        Update: {
+          cooldown_ms?: number
+          id?: number
+          master_volume?: number
+          overlay_token?: string
+          updated_at?: string
+        }
         Relationships: []
       }
       kick_bot_rate_limit: {
@@ -67,6 +195,7 @@ export type Database = {
           id: boolean
           last_sent_at: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: boolean
           last_sent_at?: string | null
@@ -82,6 +211,7 @@ export type Database = {
           message_id: string
           received_at: string
         }
+        ComputedFields: never
         Insert: {
           message_id: string
           received_at?: string
@@ -103,6 +233,7 @@ export type Database = {
           scope: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           access_token: string
           expires_at: string
@@ -132,6 +263,7 @@ export type Database = {
           role: string
           state: string
         }
+        ComputedFields: never
         Insert: {
           code_verifier: string
           created_at?: string
@@ -149,6 +281,7 @@ export type Database = {
       player_queue: {
         Row: {
           added_at: string
+          approval_status: string
           author: string | null
           duration_seconds: number | null
           id: string
@@ -157,10 +290,9 @@ export type Database = {
           played_at: string | null
           position: number | null
           priority: boolean
-          room_slug: string
-          approval_status: string
           requested_by: string
           requester_color: string | null
+          room_slug: string
           source: string
           state_updated_at: string | null
           status: string
@@ -169,8 +301,10 @@ export type Database = {
           track_id: string
           url: string
         }
+        ComputedFields: never
         Insert: {
           added_at?: string
+          approval_status?: string
           author?: string | null
           duration_seconds?: number | null
           id?: string
@@ -179,10 +313,9 @@ export type Database = {
           played_at?: string | null
           position?: number | null
           priority?: boolean
-          room_slug?: string
-          approval_status?: string
           requested_by: string
           requester_color?: string | null
+          room_slug?: string
           source?: string
           state_updated_at?: string | null
           status?: string
@@ -193,6 +326,7 @@ export type Database = {
         }
         Update: {
           added_at?: string
+          approval_status?: string
           author?: string | null
           duration_seconds?: number | null
           id?: string
@@ -201,10 +335,9 @@ export type Database = {
           played_at?: string | null
           position?: number | null
           priority?: boolean
-          room_slug?: string
-          approval_status?: string
           requested_by?: string
           requester_color?: string | null
+          room_slug?: string
           source?: string
           state_updated_at?: string | null
           status?: string
@@ -223,6 +356,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -239,12 +373,59 @@ export type Database = {
         }
         Relationships: []
       }
+      queue_votes: {
+        Row: {
+          created_at: string
+          item_id: string
+          voter_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          item_id: string
+          voter_id: string
+        }
+        Update: {
+          created_at?: string
+          item_id?: string
+          voter_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "queue_votes_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "player_queue"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      streamer_rooms: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          slug?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -262,12 +443,26 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      advance_player_queue: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       create_streamer_room: { Args: { p_slug: string }; Returns: string }
-      room_play_item: { Args: { p_id: string; p_room_slug: string }; Returns: boolean }
-      room_next_item: { Args: { p_room_slug: string }; Returns: string | null }
-      room_previous_item: { Args: { p_room_slug: string }; Returns: string | null }
+      fx_claim_owner: { Args: Record<PropertyKey, never>; Returns: boolean }
+      fx_command: { Args: { p_command: string }; Returns: number }
+      fx_fire: { Args: { p_effect_id: string }; Returns: number }
+      fx_is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      fx_is_allowed: { Args: Record<PropertyKey, never>; Returns: boolean }
+      fx_overlay_poll: {
+        Args: { p_after?: number; p_key: string }
+        Returns: Json
+      }
+      fx_rotate_token: { Args: Record<PropertyKey, never>; Returns: string }
+      fx_set_member: {
+        Args: { p_email: string; p_enabled: boolean }
+        Returns: string
+      }
       get_obs_player_state: { Args: { p_token: string }; Returns: Json }
-      advance_player_queue: { Args: never; Returns: undefined }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -275,8 +470,17 @@ export type Database = {
         }
         Returns: boolean
       }
-      play_previous_queue_item: { Args: never; Returns: string }
+      play_previous_queue_item: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       play_queue_item: { Args: { p_id: string }; Returns: boolean }
+      room_next_item: { Args: { p_room_slug: string }; Returns: string }
+      room_play_item: {
+        Args: { p_id: string; p_room_slug: string }
+        Returns: boolean
+      }
+      room_previous_item: { Args: { p_room_slug: string }; Returns: string }
     }
     Enums: {
       app_role: "admin" | "user"
