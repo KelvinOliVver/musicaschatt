@@ -6,17 +6,6 @@ export interface DetectedTrack {
   url: string;
 }
 
-/**
- * Users that always jump the queue. Compared lowercased, so casing in chat
- * ("Pitee4", "PITEE4", "pitee4") does not matter.
- */
-export const PRIORITY_USERS = [] as const;
-
-export function isPriorityUser(username: string): boolean {
-  const normalized = username.trim().toLowerCase();
-  return (PRIORITY_USERS as readonly string[]).includes(normalized);
-}
-
 const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
 
 function parseYouTube(url: URL): DetectedTrack | null {
@@ -98,7 +87,7 @@ export function parseTrackInput(input: string): DetectedTrack | null {
   }
 }
 
-/** Extracts every supported music link found in a chat message. */
+/** Extracts every supported media link found in pasted text. */
 export function extractTracks(content: string): DetectedTrack[] {
   const matches = content.match(/https?:\/\/[^\s<>"']+/gi);
   if (!matches) return [];
@@ -107,7 +96,7 @@ export function extractTracks(content: string): DetectedTrack[] {
   const seen = new Set<string>();
 
   for (const raw of matches) {
-    // Chat clients often glue punctuation onto the end of a pasted link.
+    // Pasted messages can include punctuation onto the end of a pasted link.
     const cleaned = raw.replace(/[.,;:!?)\]}]+$/, "");
     let url: URL;
     try {
