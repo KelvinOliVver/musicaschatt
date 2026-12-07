@@ -11,4 +11,9 @@
 
 ## UI architecture
 - Keep visual tokens in src/styles.css and structural music-service styles in src/music-interface.css; do not load the retired polish override stylesheets because their positional selectors conflict with the redesigned layout.
-- Use MusicSidebar for shared navigation across the home, player, account and administration screens, keeping playback and queue state in their existing hooks.
+- Use MusicSidebar for shared navigation across the home, shared player and account screens, keeping playback and queue state in their existing hooks.
+
+## Product scope
+- Build a room-based experience for friends listening to music and watching videos together.
+- Do not reintroduce Kick, streaming, OBS, RoceiraFX, live chat or moderator features.
+- Keep room invite flows and shared playback synchronized across devices.
