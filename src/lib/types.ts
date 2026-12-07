@@ -12,9 +12,9 @@ export interface QueueItem {
   title: string | null;
   author: string | null;
   thumbnail: string | null;
-  /** Kick chat username that requested the track. */
+  /** Display name of the friend who added the track. */
   requestedBy: string;
-  /** Display color of the requester in Kick chat. */
+  /** Optional color for the friend who added the track. */
   requesterColor: string | null;
   /** True when the requester is on the priority (VIP) list. */
   priority: boolean;
@@ -29,35 +29,4 @@ export interface QueueItem {
   /** Se o host marcou a música como pausada. */
   isPaused: boolean;
   /** Timestamp (ms) do último heartbeat de playback. */
-  stateUpdatedAt: number;
-}
-
-export interface KickChatMessage {
-  id: string;
-  username: string;
-  color: string | null;
-  /** Kick avatar, when the realtime payload or chatters endpoint provides it. */
-  avatarUrl?: string | null;
-  badges?: string[];
-  content: string;
-  createdAt: string;
-  /** Mensagens de controle vindas do streamer, exibidas com estilo próprio no chat. */
-  kind?: "message" | "command";
-}
-
-export type ChatStatus =
-  | "idle"
-  | "resolving"
-  | "connecting"
-  | "connected"
-  | "reconnecting"
-  | "error";
-
-export interface KickChannelInfo {
-  slug: string;
-  chatroomId: number;
-  channelId: number;
-  displayName: string;
-  avatar: string | null;
-  isLive: boolean;
-}
+  stateUpdatedAt: nu
