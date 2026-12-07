@@ -199,7 +199,7 @@ function FriendsRoom() {
     if (!track) { toast.error("Cole um link válido do YouTube, Instagram ou TikTok."); return; }
     setAdding(true);
     try {
-      const added = await queue.addTrack(track, profile?.display_name || "Amigo", null);
+      const added = await queue.addTrack(track, profile?.display_name || "Amigo", null, {priority:true});
       if (added) { toast.success("Adicionado à fila de todos!"); setTrackUrl(""); }
       else toast.error("Não deu para adicionar. O vídeo pode estar indisponível ou já estar na fila.");
     } catch { toast.error("Erro ao adicionar. Tente novamente."); }
@@ -265,7 +265,7 @@ function FriendsRoom() {
             <Button className="h-11 gap-2" type="submit" disabled={adding || !trackUrl.trim()}><Plus className="size-4"/>{adding?"Adicionando...":"Adicionar à fila"}</Button>
           </form>
           {trackUrl.trim() && <div className="mt-3"><TrackPreview url={trackUrl}/></div>}
-          <p className="mt-2 text-xs text-muted-foreground">Cada amigo pode adicionar links. O primeiro participante conectado assume os controles da sala.</p>
+          <p className="mt-2 text-xs text-muted-foreground">Cada amigo pode adicionar links. Quem entra primeiro controla a reprodução; os demais acompanham em sincronia.</p>
         </section>
 
         <section className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_350px]" aria-label="Reprodução compartilhada">
