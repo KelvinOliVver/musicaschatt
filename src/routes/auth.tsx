@@ -21,7 +21,7 @@ export const Route = createFileRoute("/auth")({
         name: "description",
         content: "Crie sua conta para compartilhar músicas e vídeos em salas com seus amigos.",
       },
-      { property: "og:title", content: "Entrar · Music Chat" },
+      { property: "og:title", content: "Entrar · Junto" },
       {
         property: "og:description",
         content: "Crie sua conta para compartilhar músicas e vídeos em salas com seus amigos.",
@@ -103,10 +103,10 @@ function AuthPage() {
   return (
     <main className="music-auth flex min-h-screen items-center justify-center px-4 py-24">
       <img src={heroImage} alt="" className="music-auth-backdrop" />
-      <Button asChild variant="ghost" className="auth-back"><Link to="/"><ArrowLeft /> Music Chat</Link></Button>
+      <Button asChild variant="ghost" className="auth-back"><Link to="/"><ArrowLeft /> Junto</Link></Button>
       <div className="auth-form w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center gap-3 text-center">
-          <img src={logo.url} alt="Music Chat" className="auth-logo" width={48} height={48} />
+          <img src={logo.url} alt="Junto" className="auth-logo" width={48} height={48} />
           <h1 className="text-2xl font-bold">
             {mode === "signup" ? "Criar seu acesso" : "Entrar no Junto"}
           </h1>
