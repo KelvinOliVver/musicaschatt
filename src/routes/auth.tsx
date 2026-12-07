@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
+import { normalizeRoomSlug } from "@/lib/room-utils";
 import heroImage from "@/assets/hero-bg.jpg";
 import logo from "@/assets/logo-icon.jpg.asset.json";
 
@@ -45,10 +46,23 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
 
+  const goToRoom = () => {
+    let invited: string | null = null;
+    try {
+      invited = normalizeRoomSlug(sessionStorage.getItem("junto-pending-room") || "");
+      sessionStorage.removeItem("junto-pending-room");
+    } catch { /* private browsing */ }
+    if (invited) {
+      window.location.assign("/player?room=" + encodeURIComponent(invited));
+    } else {
+      navigate({ to: "/player", replace: true });
+    }
+  };
+
   useEffect(() => {
     let active = true;
     supabase.auth.getSession().then(({ data }) => {
-      if (active && data.session) navigate({ to: "/player", replace: true });
+      if (active && data.session) goToRoom();
     });
     return () => {
       active = false;
@@ -83,7 +97,7 @@ function AuthPage() {
       toast.error("Não foi possível entrar", { description: error.message });
       return;
     }
-    navigate({ to: "/player", replace: true });
+    goToRoom();
   }
 
   async function handleGoogle() {
@@ -97,7 +111,7 @@ function AuthPage() {
       return;
     }
     if (result.redirected) return;
-    navigate({ to: "/player", replace: true });
+    goToRoom();
   }
 
   return (
