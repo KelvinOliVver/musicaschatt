@@ -8,25 +8,23 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
-import { isSignupOpen } from "@/lib/setup.functions";
 import heroImage from "@/assets/hero-bg.jpg";
 import logo from "@/assets/logo-icon.jpg.asset.json";
 
 export const Route = createFileRoute("/auth")({
-  loader: () => isSignupOpen(),
   head: () => ({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Entrar · Music Chat" },
+      { title: "Entrar · Junto" },
       {
         name: "description",
-        content: "Acesse o player que toca as músicas pedidas no chat da Kick.",
+        content: "Crie sua conta para compartilhar músicas e vídeos em salas com seus amigos.",
       },
       { property: "og:title", content: "Entrar · Music Chat" },
       {
         property: "og:description",
-        content: "Acesse o player que toca as músicas pedidas no chat da Kick.",
+        content: "Crie sua conta para compartilhar músicas e vídeos em salas com seus amigos.",
       },
     ],
   }),
@@ -41,7 +39,6 @@ export const Route = createFileRoute("/auth")({
 });
 
 function AuthPage() {
-  const { open: signupOpen } = Route.useLoaderData();
   const navigate = useNavigate();
   const [mode, setMode] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
@@ -111,10 +108,10 @@ function AuthPage() {
         <div className="mb-8 flex flex-col items-center gap-3 text-center">
           <img src={logo.url} alt="Music Chat" className="auth-logo" width={48} height={48} />
           <h1 className="text-2xl font-bold">
-            {mode === "signup" ? "Criar seu acesso" : "Entrar no player"}
+            {mode === "signup" ? "Criar seu acesso" : "Entrar no Junto"}
           </h1>
           <p className="text-sm text-muted-foreground">
-            Sua comunidade está a um play de distância.
+            Crie salas, convide amigos e dê play no mesmo momento.
           </p>
         </div>
 
@@ -165,7 +162,6 @@ function AuthPage() {
             </Button>
           </form>
 
-          {signupOpen && (
             <Button
               variant="ghost"
               type="button"
@@ -173,10 +169,9 @@ function AuthPage() {
               className="text-center text-xs text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline"
             >
               {mode === "signin"
-                ? "Primeiro acesso? Criar minha conta"
+                ? "Ainda não tem conta? Criar conta"
                 : "Já tenho conta, quero entrar"}
             </Button>
-          )}
         </div>
       </div>
     </main>
