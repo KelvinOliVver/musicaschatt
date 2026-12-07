@@ -26,11 +26,8 @@ jobs:
       - name: Install locked dependencies
         run: bun install --frozen-lockfile
 
-      - name: Test Kick avatar parsing and URL safety
-        run: bun test src/lib/kick-avatars.test.ts
-
-      - name: Regression tests for rooms, queue waiting time, commands and link validation
-        run: bun test src/lib/room-utils.test.ts src/lib/track-inspection.test.ts src/lib/kick-commands.test.ts src/lib/player-sync.test.ts
+      - name: Test shared room validation, playback synchronization and media links
+        run: bun test src/lib/room-utils.test.ts src/lib/track-inspection.test.ts src/lib/player-sync.test.ts
 
       - name: Test social video embeds and captionless player URLs
         run: bun test src/lib/social-video.test.ts
@@ -64,9 +61,6 @@ jobs:
 
       - name: Verify deployed module paths inside Docker
         run: docker run --rm --entrypoint node music-chat-media:ci --input-type=module -e "await import('/app/yt-dlp.mjs'); await import('/app/music-chat-ig-graphql.mjs')"
-
-      - name: Test RoceiraFX media and event safeguards
-        run: bun test src/lib/fx-validation.test.ts
 
       - name: Build production app
         run: bun run build

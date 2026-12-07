@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { getTrackMetadata } from "./kick.functions";
+import { getTrackMetadata } from "./track-metadata.functions";
 import { inspectTrack } from "./track-inspection.functions";
 import { DEFAULT_ROOM, normalizeRoomSlug } from "./room-utils";
 import type { DetectedTrack } from "./link-parser";
@@ -114,7 +114,7 @@ export function usePlayerQueue(room = DEFAULT_ROOM): PlayerQueue {
   queueRef.current = queue;
   const pendingAddsRef = useRef<Set<string>>(new Set());
   useEffect(() => {
-    // Never show the previous streamer's pending/current track while the
+    // Never show the previous room's pending/current track while the
     // new room is fetching its own queue state.
     refreshVersionRef.current++;
     setCurrent(null); setQueue([]); setPending([]); setHistory([]);
@@ -247,7 +247,7 @@ export function usePlayerQueue(room = DEFAULT_ROOM): PlayerQueue {
     };
   }, [refresh]);
 
-  // Every transition is atomic and scoped to the current Kick channel.
+  // Every transition is atomic and scoped to the current listening room.
   const startPlaying = useCallback(async (id: string): Promise<boolean> => {
     const { data, error } = await supabase.rpc("room_play_item", { p_id: id, p_room_slug: roomSlug });
     if (error) console.error("[ROOM PLAY]", error.message);
@@ -334,7 +334,7 @@ export function usePlayerQueue(room = DEFAULT_ROOM): PlayerQueue {
           .maybeSingle();
         if (error) {
           // A duplicate or an active cooldown is an expected rejection, not a
-          // database outage. Avoid spamming the streamer with error toasts.
+          // database outage. Avoid spamming the room with error toasts.
           if (error.code === "23505" || error.message.includes("chat_request_cooldown:")) {
             return false;
           }

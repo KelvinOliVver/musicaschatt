@@ -58,7 +58,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Music Chat" },
-      { name: "description", content: "Toque as músicas pedidas no chat da Kick em uma fila automática." },
+      { name: "description", content: "Ouça músicas e assista vídeos com seus amigos em salas sincronizadas." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

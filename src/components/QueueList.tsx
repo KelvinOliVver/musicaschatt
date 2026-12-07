@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ChevronDown,
   ChevronUp,
-  Crown,
   History,
   Search,
   RotateCcw,
@@ -67,7 +66,6 @@ export function QueueList({
   myVotes = [],
   onVote,
 }: QueueListProps) {
-  const vipCount = items.filter((item) => item.priority).length;
   const [showHistory, setShowHistory] = useState(false);
   const [historySearch, setHistorySearch] = useState("");
   const [historySource, setHistorySource] = useState<"all" | "youtube" | "instagram" | "tiktok">("all");
@@ -144,15 +142,6 @@ export function QueueList({
             <Badge variant="secondary" className="tabular-nums transition-transform duration-200 hover:scale-105">
               {items.length}
             </Badge>
-            {vipCount > 0 && (
-              <Badge
-                variant="outline"
-                className="gap-1 border-vip/50 text-[10px] font-bold uppercase tracking-wider text-vip transition-transform duration-200 hover:scale-105"
-              >
-                <Crown className="size-2.5" aria-hidden />
-                {vipCount} VIP
-              </Badge>
-            )}
           </div>
           {canManage && items.length > 0 && (
             <Button
@@ -170,7 +159,7 @@ export function QueueList({
           <div className="flex flex-1 flex-col items-center justify-center gap-2 px-6 py-12 text-center">
             <Music2 className="size-8 text-muted-foreground" aria-hidden />
             <p className="text-sm text-muted-foreground">
-              Aguardando as próximas músicas do chat...
+              Aguardando músicas e vídeos dos amigos...
             </p>
           </div>
         ) : (
@@ -178,7 +167,7 @@ export function QueueList({
             <ol className="space-y-1 p-2">
               {items.slice(0, visibleQueueCount).map((item, index) => {
                 const isNext = index === 0;
-                // The database sorts VIP tracks ahead of normal tracks.
+                // Keep existing queue groups together for predictable reordering.
                 // Crossing the group boundary would not change their actual order.
                 const canMoveUp = canManage && Boolean(onMove) && index > 0 && items[index - 1]?.priority === item.priority;
                 const canMoveDown = canManage && Boolean(onMove) && index < items.length - 1 && items[index + 1]?.priority === item.priority;
@@ -252,12 +241,6 @@ export function QueueList({
 
                     <div className="min-w-0 flex-1">
                       <div className="flex min-w-0 items-center gap-2">
-                        {item.priority && (
-                          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-vip/35 bg-vip/10 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-vip transition-transform duration-200 group-hover:scale-105">
-                            <Crown className="size-2.5" aria-hidden />
-                            VIP
-                          </span>
-                        )}
                         {item.title ? (
                           <p className={`min-w-0 truncate text-sm font-medium ${isNext ? "font-semibold text-foreground" : ""}`}>
                             {item.title}
@@ -347,7 +330,7 @@ export function QueueList({
               <div className="px-3 pb-3 pt-1">
                 <Button type="button" variant="secondary" size="sm" className="h-8 w-full text-xs"
                   onClick={() => setVisibleQueueCount((count) => count + 75)}>
-                  Mostrar mais {Math.min(75, items.length - visibleQueueCount)} de {items.length} pedidos
+                  Mostrar mais {Math.min(75, items.length - visibleQueueCount)} de {items.length} itens
                 </Button>
               </div>
             )}

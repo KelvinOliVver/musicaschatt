@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  Crown,
   Clapperboard,
   ExternalLink,
   Maximize2,
@@ -50,7 +49,7 @@ interface PlayerPanelProps {
   onPlaybackHeartbeat?: (position: number, paused: boolean, duration?: number, volume?: number, muted?: boolean) => void;
   controlsRef?: React.MutableRefObject<StageControls | null>;
   onPlayingStateChange?: (isPlaying: boolean) => void;
-  /** Enlarge the embedded video while leaving the queue and chat below it. */
+  /** Enlarge the embedded video while leaving the shared queue beside it. */
   theaterMode?: boolean;
   automaticRecovery?: boolean;
   onToggleTheaterMode?: () => void;
@@ -295,9 +294,9 @@ export function PlayerPanel({
       return;
     }
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: current.title ?? "Music Chat",
+      title: current.title ?? "Junto",
       artist: current.author ?? `Pedido por ${current.requestedBy}`,
-      album: "Music Chat · Ao vivo",
+      album: "Junto · Música com amigos",
       artwork: current.thumbnail ? [{ src: current.thumbnail, sizes: "512x512" }] : [],
     });
     return () => { navigator.mediaSession.metadata = null; };
@@ -443,7 +442,7 @@ export function PlayerPanel({
                   <Music2 className="size-7" aria-hidden />
                 </div>
                 <h2 className="relative mt-5 text-lg font-semibold tracking-tight text-foreground">Pronto para o próximo play</h2>
-                <p className="relative mt-2 max-w-xs text-sm text-muted-foreground">Aguardando um pedido do chat.</p>
+                <p className="relative mt-2 max-w-xs text-sm text-muted-foreground">Aguardando uma música ou vídeo do grupo.</p>
                 <div className="relative mt-6 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground/60">
                   <span className="size-1.5 rounded-full bg-primary" aria-hidden />
                   Fila em espera
@@ -456,7 +455,6 @@ export function PlayerPanel({
             {current ? (
               <>
                 <div className="flex flex-wrap items-center gap-2">
-                  {current.priority && <span className="bg-gradient-vip inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-vip-foreground"><Crown className="size-3" aria-hidden /> VIP</span>}
                   <SourceIcon source={current.source} className="size-4" />
                   {!paused && <Equalizer bars={4} className="h-3" />}
                   {current.title ? <h2 className="min-w-0 flex-1 player-title text-2xl font-semibold">{current.title}</h2> : <h2 className={`min-w-0 flex-1 player-title text-2xl font-semibold text-muted-foreground ${isSocialSource(current.source) ? "" : "animate-pulse"}`}>{isSocialSource(current.source) ? `Vídeo do ${sourceLabel(current.source)}` : `Tocando ${current.trackId}`}</h2>}
@@ -485,14 +483,14 @@ export function PlayerPanel({
             <>
             <div className="flex items-center gap-3.5 py-0.5">
               <span className="player-time-readout w-10 shrink-0 text-xs tabular-nums">{formatTime(shown)}</span>
-              <Slider className="progress-slider text-primary" value={[Math.min(shown, progress.duration || 0)]} max={progress.duration || 100} step={1} disabled={!current || progress.duration <= 0} onValueChange={([value]) => setScrubbing(value ?? 0)} onValueCommit={([value]) => { const targetTime = value ?? 0; if (isHost) { controlsRef.current?.seekTo(targetTime); onSeekChange?.(targetTime); } setScrubbing(null); }} aria-label="Progresso da música" />
+              <Slider className="progress-slider text-primary" value={[Math.min(shown, progress.duration || 0)]} max={progress.duration || 100} step={1} disabled={!isHost || !current || progress.duration <= 0} onValueChange={([value]) => setScrubbing(value ?? 0)} onValueCommit={([value]) => { const targetTime = value ?? 0; if (isHost) { controlsRef.current?.seekTo(targetTime); onSeekChange?.(targetTime); } setScrubbing(null); }} aria-label="Progresso da música" />
               <span className="player-time-readout w-10 shrink-0 text-right text-xs tabular-nums">{formatTime(progress.duration)}</span>
             </div>
   
             <div className="player-controls flex flex-wrap items-center gap-5">
               <div className="flex items-center gap-2">
-                <Button size="icon" variant="secondary" className="size-10 rounded-full bg-transparent hover:bg-secondary" onClick={onPrevious} disabled={!hasPrevious} aria-label="Música anterior"><SkipBack className="size-4" aria-hidden /></Button>
-                <Button size="icon" className="size-12 rounded-full bg-primary text-primary-foreground hover:scale-105" onClick={() => setPaused((value) => { const nextVal = !value; onTogglePlayChange?.(nextVal); return nextVal; })} disabled={!current} aria-label={paused ? "Tocar" : "Pausar"}>{paused ? <Play className="size-5" aria-hidden /> : <Pause className="size-5" aria-hidden />}</Button>
+                <Button size="icon" variant="secondary" className="size-10 rounded-full bg-transparent hover:bg-secondary" onClick={onPrevious} disabled={!isHost || !hasPrevious} aria-label="Música anterior"><SkipBack className="size-4" aria-hidden /></Button>
+                <Button size="icon" className="size-12 rounded-full bg-primary text-primary-foreground hover:scale-105" onClick={() => setPaused((value) => { const nextVal = !value; onTogglePlayChange?.(nextVal); return nextVal; })} disabled={!isHost || !current} aria-label={paused ? "Tocar" : "Pausar"}>{paused ? <Play className="size-5" aria-hidden /> : <Pause className="size-5" aria-hidden />}</Button>
                 <Button size="icon" variant="secondary" className="size-10 rounded-full bg-transparent hover:bg-secondary" onClick={onNext} disabled={!isHost || (!hasNext && !current)} aria-label="Próxima música"><SkipForward className="size-4" aria-hidden /></Button>
               </div>
   
@@ -506,7 +504,7 @@ export function PlayerPanel({
           )}
 
           <div className="player-up-next flex items-center justify-between gap-2 text-muted-foreground">
-            <span className="truncate">{next ? <>A seguir: <span className="text-foreground">{next.title ?? (isSocialSource(next.source) ? `Vídeo do ${sourceLabel(next.source)}` : next.trackId)}</span></> : "Fila vazia — a próxima música que cair no chat toca aqui."}</span>
+            <span className="truncate">{next ? <>A seguir: <span className="text-foreground">{next.title ?? (isSocialSource(next.source) ? `Vídeo do ${sourceLabel(next.source)}` : next.trackId)}</span></> : "Fila vazia — adicione uma música ou vídeo para começar."}</span>
           </div>
           {!isInstagramVideo && <div className="music-player-shortcuts flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-muted-foreground/80" aria-label="Atalhos de teclado">
             <Keyboard className="size-3.5" aria-hidden />
