@@ -1,11 +1,11 @@
-export const DEFAULT_ROOM = "roceiraplay";
+export const DEFAULT_ROOM = "lobby";
 export function normalizeRoomSlug(raw: string): string | null {
   const slug = raw.trim().replace(/^@/, "").toLowerCase();
   return /^[a-z0-9_-]{1,40}$/.test(slug) ? slug : null;
 }
 export function roomFromSearch(search: string): string {
-  const channel = new URLSearchParams(search).get("channel");
-  return normalizeRoomSlug(channel || "") ?? DEFAULT_ROOM;
+  const params = new URLSearchParams(search);
+  return normalizeRoomSlug(params.get("room") || params.get("channel") || "") ?? DEFAULT_ROOM;
 }
 export interface WaitItem { durationSeconds?: number | null; priority: boolean; position: number; }
 export function estimateWaitingSeconds(items: WaitItem[], index: number, defaultSeconds = 180): number {
