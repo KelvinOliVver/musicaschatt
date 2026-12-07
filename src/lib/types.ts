@@ -29,4 +29,5 @@ export interface QueueItem {
   /** Se o host marcou a música como pausada. */
   isPaused: boolean;
   /** Timestamp (ms) do último heartbeat de playback. */
-  stateUpdatedAt: nu
+  stateUpdatedAt: number;
+}
