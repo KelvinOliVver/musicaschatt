@@ -28,7 +28,7 @@ export async function resolveInstagramGateway({
     const response = await fetchImpl(INSTAGRAM_GATEWAY_ORIGIN + "/resolve", {
       method: "POST",
       redirect: "error",
-      signal,
+      ...(signal ? { signal } : {}),
       headers: {
         "Content-Type": "application/json",
         "Authorization": "Bearer " + accessToken,

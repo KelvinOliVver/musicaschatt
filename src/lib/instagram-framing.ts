@@ -27,11 +27,11 @@ export function normalizeInstagramFraming(value: unknown): InstagramFraming {
   if (!value || typeof value !== "object") return { ...DEFAULT_INSTAGRAM_FRAMING };
   const entry = value as Record<string, unknown>;
   return {
-    layout: entry.layout === "auto" || entry.layout === "portrait" || entry.layout === "landscape" || entry.layout === "standard" || entry.layout === "full"
-      ? entry.layout
+    layout: entry["layout"] === "auto" || entry["layout"] === "portrait" || entry["layout"] === "landscape" || entry["layout"] === "standard" || entry["layout"] === "full"
+      ? entry["layout"]
       : DEFAULT_INSTAGRAM_FRAMING.layout,
-    zoom: clampFinite(entry.zoom, DEFAULT_INSTAGRAM_FRAMING.zoom, 75, 160),
-    verticalOffset: clampFinite(entry.verticalOffset, DEFAULT_INSTAGRAM_FRAMING.verticalOffset, -240, 240),
+    zoom: clampFinite(entry["zoom"], DEFAULT_INSTAGRAM_FRAMING.zoom, 75, 160),
+    verticalOffset: clampFinite(entry["verticalOffset"], DEFAULT_INSTAGRAM_FRAMING.verticalOffset, -240, 240),
   };
 }
 

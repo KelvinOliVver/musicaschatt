@@ -134,12 +134,12 @@ function FriendsRoom() {
       const participants: OnlineFriend[] = [];
       Object.values(channel.presenceState()).forEach((records) => {
         for (const record of records as Array<Record<string, unknown>>) {
-          if (typeof record.clientId !== "string") continue;
+          if (typeof record["clientId"] !== "string") continue;
           participants.push({
-            clientId: record.clientId,
-            username: typeof record.username === "string" ? record.username : "Amigo",
-            avatarUrl: typeof record.avatarUrl === "string" ? record.avatarUrl : null,
-            joinedAt: typeof record.joinedAt === "string" ? record.joinedAt : "",
+            clientId: record["clientId"],
+            username: typeof record["username"] === "string" ? record["username"] : "Amigo",
+            avatarUrl: typeof record["avatarUrl"] === "string" ? record["avatarUrl"] : null,
+            joinedAt: typeof record["joinedAt"] === "string" ? record["joinedAt"] : "",
           });
         }
       });

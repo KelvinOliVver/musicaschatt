@@ -17,3 +17,6 @@
 - Build a room-based experience for friends listening to music and watching videos together.
 - Do not reintroduce Kick, streaming, OBS, RoceiraFX, live chat or moderator features.
 - Keep room invite flows and shared playback synchronized across devices.
+
+## Type compatibility
+- Load only `bun-types/test` in the application TypeScript configuration so existing Bun tests are typed without introducing Bun-only globals into browser and Worker fetch contracts.

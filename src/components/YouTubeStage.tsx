@@ -34,8 +34,8 @@ declare global {
 export interface StageControls {
   seekTo: (seconds: number) => void;
   getCurrentTime: () => number;
-  play: () => void;
-  unmute: () => void;
+  play?: () => void;
+  unmute?: () => void;
 }
 
 /**
@@ -409,7 +409,8 @@ export function YouTubeStage({
       window.onYouTubeIframeAPIReady = readyHandler;
       clearYouTubeApiReady = () => {
         if (window.onYouTubeIframeAPIReady === readyHandler) {
-          window.onYouTubeIframeAPIReady = previousReady;
+          if (previousReady) window.onYouTubeIframeAPIReady = previousReady;
+          else delete window.onYouTubeIframeAPIReady;
         }
       };
 

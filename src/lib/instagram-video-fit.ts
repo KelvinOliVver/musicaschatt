@@ -21,12 +21,14 @@ function getMetaContent(html: string, wanted: string): string | undefined {
     const attributes = new Map<string, string>();
     const parts = tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g);
     for (const [, attr, doubleQuoted, singleQuoted] of parts) {
+      if (!attr) continue;
       attributes.set(attr.toLowerCase(), doubleQuoted ?? singleQuoted ?? "");
     }
     if ((attributes.get("property") ?? attributes.get("name"))?.toLowerCase() === wanted) {
       return attributes.get("content");
     }
   }
+  return undefined;
 }
 
 /**
@@ -80,6 +82,7 @@ export function getInstagramPublicMediaFromHtml(html: string): InstagramPublicMe
     // Some public posts supply VideoObject instead of an OpenGraph video URL.
     // Read only structured public metadata, never private GraphQL endpoints.
     for (const [, json] of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      if (json === undefined) continue;
       try {
         const parsed = JSON.parse(json) as unknown;
         const nodes = Array.isArray(parsed) ? parsed : [parsed];
@@ -88,7 +91,7 @@ export function getInstagramPublicMediaFromHtml(html: string): InstagramPublicMe
           const entry = node as Record<string, unknown>;
           const typed = String(entry["@type"] ?? "");
           if (!typed.includes("VideoObject")) continue;
-          videoUrl = safeInstagramVideoUrl(typeof entry.contentUrl === "string" ? entry.contentUrl : undefined);
+          videoUrl = safeInstagramVideoUrl(typeof entry["contentUrl"] === "string" ? entry["contentUrl"] : undefined);
           if (videoUrl) break;
         }
         if (videoUrl) break;

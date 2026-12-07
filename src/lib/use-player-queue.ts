@@ -289,7 +289,7 @@ export function usePlayerQueue(room = DEFAULT_ROOM): PlayerQueue {
       track: DetectedTrack,
       requestedBy: string,
       requesterColor: string | null,
-      options?: { priority?: boolean },
+      options?: { priority?: boolean; requireApproval?: boolean },
     ) => {
       const trackId = track.trackId;
       if (pendingAddsRef.current.has(trackId)) return false;

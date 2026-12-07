@@ -14,7 +14,7 @@ describe("Instagram authenticated gateway", () => {
       expect(String(input)).toBe(INSTAGRAM_GATEWAY_ORIGIN + "/resolve");
       expect(init?.method).toBe("POST");
       const headers = init?.headers as Record<string, string>;
-      expect(headers.Authorization).toBe("Bearer " + token);
+      expect(headers["Authorization"]).toBe("Bearer " + token);
       expect(JSON.parse(String(init?.body))).toEqual({ kind: "reel", trackId: "DfKg4rYBG8A" });
       return new Response(
         JSON.stringify({ status: "ready", url: INSTAGRAM_GATEWAY_ORIGIN + "/tunnel?token=abc" }),

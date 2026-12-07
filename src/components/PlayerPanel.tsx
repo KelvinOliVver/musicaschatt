@@ -414,7 +414,7 @@ export function PlayerPanel({
                   key={`${current.id}-${recoveryKey}`}
                   videoId={current.trackId}
                   remoteSeek={!isHost && remoteSync?.trackId === current.id
-                    ? projectedPlaybackTime(remoteSync) : undefined}
+                    ? projectedPlaybackTime(remoteSync) : null}
                   initialSeek={current.playbackPosition + (current.isPaused ? 0
                     : Math.max(0, (Date.now() - current.stateUpdatedAt) / 1000))}
                   volume={volume}

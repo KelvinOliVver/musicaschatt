@@ -30,10 +30,10 @@ export const getInstagramPublicMedia = createServerFn({ method: "GET" })
     let media: InstagramPublicMedia = { videoUrl: null, size: null };
     // Optional owner-operated resolver. Requests stay on the server; browser
     // clients never receive the endpoint's API token or configuration.
-    const cobaltApiKey = process.env.COBALT_API_KEY;
+    const cobaltApiKey = process.env['COBALT_API_KEY'];
     const cobaltPromise = cobaltApiKey
       ? resolveInstagramWithCobalt({
-          endpoint: process.env.COBALT_API_URL || "https://musicaschatt-cobalt.onrender.com",
+          endpoint: process.env['COBALT_API_URL'] || "https://musicaschatt-cobalt.onrender.com",
           token: cobaltApiKey,
           canonicalUrl: `https://www.instagram.com/${data.kind}/${encodeURIComponent(data.trackId)}/`,
         })
@@ -70,7 +70,10 @@ export const getInstagramPublicMedia = createServerFn({ method: "GET" })
     const cobaltUrl = await cobaltPromise;
     if (!media.videoUrl && cobaltUrl) media = { ...media, videoUrl: cobaltUrl };
 
-    if (cache.size >= MAX_CACHE_ENTRIES) cache.delete(cache.keys().next().value!);
+    if (cache.size >= MAX_CACHE_ENTRIES) {
+      const oldestKey = cache.keys().next().value;
+      if (oldestKey !== undefined) cache.delete(oldestKey);
+    }
     cache.set(key, { expires: now + CACHE_MS, media });
     return media;
   });
