@@ -170,7 +170,7 @@ export function QueueList({
           <div className="flex flex-1 flex-col items-center justify-center gap-2 px-6 py-12 text-center">
             <Music2 className="size-8 text-muted-foreground" aria-hidden />
             <p className="text-sm text-muted-foreground">
-              Aguardando as próximas músicas do chat...
+              Aguardando músicas e vídeos dos amigos...
             </p>
           </div>
         ) : (
@@ -347,7 +347,7 @@ export function QueueList({
               <div className="px-3 pb-3 pt-1">
                 <Button type="button" variant="secondary" size="sm" className="h-8 w-full text-xs"
                   onClick={() => setVisibleQueueCount((count) => count + 75)}>
-                  Mostrar mais {Math.min(75, items.length - visibleQueueCount)} de {items.length} pedidos
+                  Mostrar mais {Math.min(75, items.length - visibleQueueCount)} de {items.length} itens
                 </Button>
               </div>
             )}
