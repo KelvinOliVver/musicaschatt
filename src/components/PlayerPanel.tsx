@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  Crown,
   Clapperboard,
   ExternalLink,
   Maximize2,
@@ -295,9 +294,9 @@ export function PlayerPanel({
       return;
     }
     navigator.mediaSession.metadata = new MediaMetadata({
-      title: current.title ?? "Music Chat",
+      title: current.title ?? "Junto",
       artist: current.author ?? `Pedido por ${current.requestedBy}`,
-      album: "Music Chat · Ao vivo",
+      album: "Junto · Música com amigos",
       artwork: current.thumbnail ? [{ src: current.thumbnail, sizes: "512x512" }] : [],
     });
     return () => { navigator.mediaSession.metadata = null; };
@@ -456,7 +455,6 @@ export function PlayerPanel({
             {current ? (
               <>
                 <div className="flex flex-wrap items-center gap-2">
-                  {current.priority && <span className="bg-gradient-vip inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-vip-foreground"><Crown className="size-3" aria-hidden /> VIP</span>}
                   <SourceIcon source={current.source} className="size-4" />
                   {!paused && <Equalizer bars={4} className="h-3" />}
                   {current.title ? <h2 className="min-w-0 flex-1 player-title text-2xl font-semibold">{current.title}</h2> : <h2 className={`min-w-0 flex-1 player-title text-2xl font-semibold text-muted-foreground ${isSocialSource(current.source) ? "" : "animate-pulse"}`}>{isSocialSource(current.source) ? `Vídeo do ${sourceLabel(current.source)}` : `Tocando ${current.trackId}`}</h2>}
