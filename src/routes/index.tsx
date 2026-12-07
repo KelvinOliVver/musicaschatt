@@ -22,11 +22,21 @@ function HomePage() {
 
   useEffect(() => {
     let active = true;
+    const followPendingInvite = () => {
+      let invited: string | null = null;
+      try {
+        invited = sessionStorage.getItem("junto-pending-room");
+        if (invited) sessionStorage.removeItem("junto-pending-room");
+      } catch { /* storage unavailable */ }
+      if (invited && /^[a-z0-9_-]{1,40}$/.test(invited)) {
+        window.location.assign("/player?room=" + encodeURIComponent(invited));
+      }
+    };
     void supabase.auth.getSession().then(({ data }) => {
-      if (active) setSignedIn(Boolean(data.session));
+      if (active) { setSignedIn(Boolean(data.session)); if (data.session) followPendingInvite(); }
     });
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (active) setSignedIn(Boolean(session));
+      if (active) { setSignedIn(Boolean(session)); if (session) followPendingInvite(); }
     });
     return () => { active = false; subscription.unsubscribe(); };
   }, []);
