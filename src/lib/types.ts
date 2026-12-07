@@ -16,7 +16,7 @@ export interface QueueItem {
   requestedBy: string;
   /** Optional color for the friend who added the track. */
   requesterColor: string | null;
-  /** True when the requester is on the priority (VIP) list. */
+  /** Legacy priority flag retained for existing queue ordering. */
   priority: boolean;
   addedAt: number;
   /** When playback finished, used by the history timeline. */
