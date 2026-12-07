@@ -17,9 +17,9 @@ export const Route = createFileRoute("/_authenticated/conta")({
     meta: [
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { title: "Minha conta · Music Chat" },
+      { title: "Minha conta · Junto" },
       { name: "description", content: "Edite seu nome de exibição e avatar do player." },
-      { property: "og:title", content: "Minha conta · Music Chat" },
+      { property: "og:title", content: "Minha conta · Junto" },
       {
         property: "og:description",
         content: "Edite seu nome de exibição e avatar do player.",
@@ -73,13 +73,13 @@ function AccountPage() {
         className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="size-4" aria-hidden />
-        Voltar ao player
+        Voltar à sala
       </Link>
 
       <div>
         <h1 className="text-3xl font-bold">Minha conta</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Ajuste como seu nome e avatar aparecem no player.
+          Ajuste como seu nome e avatar aparecem na sala compartilhada.
         </p>
       </div>
 
